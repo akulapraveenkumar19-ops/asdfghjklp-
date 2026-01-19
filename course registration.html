@@ -1,0 +1,202 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Course Registration System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+    body{
+      background:#f4f6fb;
+      color:#333;
+    }
+
+    header{
+      background:linear-gradient(to right,#2563eb,#4f46e5);
+      color:#fff;
+      padding:20px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    header h1{font-size:26px;}
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      margin-left:20px;
+      font-weight:bold;
+    }
+    nav a:hover{text-decoration:underline;}
+
+    .hero{
+      padding:60px 40px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+    .hero h2{
+      font-size:40px;
+      margin-bottom:15px;
+    }
+    .hero p{
+      font-size:16px;
+      line-height:1.6;
+      margin-bottom:20px;
+      color:#555;
+    }
+    .hero button{
+      padding:14px 30px;
+      border:none;
+      background:#22c55e;
+      color:#fff;
+      border-radius:8px;
+      font-size:16px;
+      cursor:pointer;
+    }
+    .hero-img{
+      height:300px;
+      background:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') center/cover;
+      border-radius:20px;
+    }
+    .section{padding:40px;}
+    .section h3{
+      font-size:30px;
+      margin-bottom:20px;
+      text-align:center;
+    }
+    .courses{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+    .course{
+      background:#fff;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.1);
+    }
+    .course h4{margin-bottom:10px;}
+    .course p{font-size:14px;color:#666;margin-bottom:15px;}
+    .course span{font-size:13px;color:#2563eb;font-weight:bold;}
+    .course button{
+      margin-top:15px;
+      width:100%;
+      padding:10px;
+      background:#2563eb;
+      border:none;
+      color:#fff;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .register{
+      background:#eef2ff;
+      border-radius:20px;
+      padding:40px;
+      max-width:800px;
+      margin:40px auto;
+    }
+    form{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+    form input,form select{
+      padding:12px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      font-size:14px;
+    }
+    form button{
+      grid-column:1/3;
+      padding:14px;
+      background:#22c55e;
+      color:#fff;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+      cursor:pointer;
+    }
+    .message{
+      text-align:center;
+      color:green;
+      margin-top:15px;
+      font-weight:bold;
+    }
+    footer{
+      background:#111827;
+      color:#fff;
+      padding:25px;
+      text-align:center;
+    }
+
+    @media(max-width:768px){
+      .hero{grid-template-columns:1fr;}
+    }
+  </style>
+<button onclick="selectCourse('Web Development')">Enroll</button>
+</div>
+<div class="course">
+<h4>Data Science</h4>
+<p>Data analysis & machine learning basics.</p>
+<span>Duration: 6 Months</span>
+<button onclick="selectCourse('Data Science')">Enroll</button>
+</div>
+</div>
+</section>
+
+<section class="register" id="register">
+<h3 style="text-align:center;margin-bottom:20px;">Course Registration</h3>
+<form onsubmit="return registerUser()">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="text" id="mobile" placeholder="Mobile Number" required>
+<select id="course" required>
+<option value="">Select Course</option>
+<option>Python Programming</option>
+<option>Web Development</option>
+<option>Data Science</option>
+</select>
+<button type="submit">Submit Registration</button>
+</form>
+<div class="message" id="msg"></div>
+</section>
+
+<footer>
+<p>© 2025 EduCourse | Online Course Registration System</p>
+</footer>
+<script>
+function scrollToRegister(){
+document.getElementById('register').scrollIntoView({behavior:'smooth'});
+}
+
+
+function selectCourse(course){
+document.getElementById('course').value = course;
+scrollToRegister();
+}
+
+
+function registerUser(){
+let name=document.getElementById('name').value;
+let email=document.getElementById('email').value;
+let mobile=document.getElementById('mobile').value;
+let course=document.getElementById('course').value;
+
+
+if(name && email && mobile && course){
+document.getElementById('msg').innerText =
+"Registration Successful for " + course + "!";
+return false; 
+}
+}
+</script>
+
+
+</body>
+</html>
